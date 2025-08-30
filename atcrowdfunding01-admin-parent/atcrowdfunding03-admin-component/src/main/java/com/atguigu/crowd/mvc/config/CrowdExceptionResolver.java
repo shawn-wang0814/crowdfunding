@@ -86,10 +86,11 @@ public class CrowdExceptionResolver {
 		// 11.杩斿洖modelAndView瀵硅薄
 		return modelAndView;
 	}
-
+	
+	@ExceptionHandler(value = LoginFailedException.class)
 	public ModelAndView resovleLoginFailedException(LoginFailedException exception, HttpServletRequest request,
 			HttpServletResponse response) throws IOException {
-		String viewName = "amdin-login";
+		String viewName = "admin-login";
 		
 		return commonResolve(viewName, exception, request, response);
 

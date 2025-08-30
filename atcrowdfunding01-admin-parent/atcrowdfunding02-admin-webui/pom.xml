@@ -45,25 +45,24 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
 
-        <!-- Jakarta Servlet API (替代 javax.servlet:servlet-api) -->
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>${jakarta.servlet-api.version}</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- Jakarta JSP API (替代 javax.servlet.jsp:jsp-api) -->
-        <dependency>
-            <groupId>jakarta.servlet.jsp</groupId>
-            <artifactId>jakarta.servlet.jsp-api</artifactId>
-            <version>${jakarta.jsp-api.version}</version>
-            <scope>provided</scope>
-        </dependency>
+		 <!-- Jakarta Servlet API -->
+		<dependency>
+		    <groupId>jakarta.servlet</groupId>
+		    <artifactId>jakarta.servlet-api</artifactId>
+		    <version>${jakarta.servlet-api.version}</version>
+		    <scope>provided</scope>
+		</dependency>
+		
+		<!-- Jakarta JSP API -->
+		<dependency>
+		    <groupId>jakarta.servlet.jsp</groupId>
+		    <artifactId>jakarta.servlet.jsp-api</artifactId>
+		    <version>${jakarta.jsp-api.version}</version>
+		    <scope>provided</scope>
+		</dependency>
         <dependency>
         	<groupId>com.atguigu.crowd</groupId>
         	<artifactId>atcrowdfunding04-admin-entity</artifactId>

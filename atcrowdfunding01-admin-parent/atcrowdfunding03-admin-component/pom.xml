@@ -137,11 +137,6 @@
         	<artifactId>atcrowdfunding05-common-util</artifactId>
         	<version>0.0.1-SNAPSHOT</version>
         </dependency>
-        <dependency>
-        	<groupId>com.atguigu.crowd</groupId>
-        	<artifactId>atcrowdfunding02-admin-webui</artifactId>
-        	<version>0.0.1-SNAPSHOT</version>
-        </dependency>
     </dependencies>
 
     <!-- 建议：添加构建插件以确保 Java 17 -->

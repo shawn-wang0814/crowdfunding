@@ -18,7 +18,7 @@ public interface AdminMapper {
 
     List<Admin> selectByExample(AdminExample example);
 
-    Admin selectByPrimaryKey(Integer id);
+    Admin selectByPrimaryKey(String id);
 
     int updateByExampleSelective(@Param("record") Admin record, @Param("example") AdminExample example);
 

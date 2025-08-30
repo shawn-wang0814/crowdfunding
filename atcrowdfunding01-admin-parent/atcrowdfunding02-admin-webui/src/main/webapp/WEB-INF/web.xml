@@ -62,7 +62,7 @@
 	<servlet-mapping>
 		<servlet-name>springDispatcherServlet</servlet-name>
 		<!-- url-pattern配置方式一：/表示拦截所有请求 -->
-		<!-- <url-pattern>/</url-pattern> -->
+		<!--<url-pattern>/</url-pattern>-->
 		
 		<!-- url-pattern配置方式二：配置请求扩展名 -->
 		<!-- 优点1：xxx.css、xxx.js、xxx.png等等静态资源完全不经过SpringMVC，不需要特殊处理 -->

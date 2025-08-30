@@ -16,6 +16,7 @@ import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import com.atguigu.crowd.entity.Admin;
 import com.atguigu.crowd.mapper.AdminMapper;
 import com.atguigu.crowd.service.api.AdminService;
+import com.atguigu.crowd.util.CrowdUtil;
 
 // 鍦ㄧ被涓婃爣璁板繀瑕佺殑娉ㄨВ锛孲pring鏁村悎Junit
 @RunWith(SpringJUnit4ClassRunner.class)
@@ -33,7 +34,9 @@ public class CrowdTest {
 	
 	@Test
 	public void testTx() {
-		Admin admin = new Admin(null, "jerry", "123456", "鏉扮憺", "jerry@qq.com", null);
+		String pwdString = "123456";
+		String pwdmd5 = CrowdUtil.md5(pwdString);
+		Admin admin = new Admin(null, "tom",pwdmd5 , "鏉扮憺", "jerry@qq.com", null);
 		adminService.saveAdmin(admin);
 	}
 	
