@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.atguigu.crowd</groupId>
+    <artifactId>atcrowdfunding06-common-reverse</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <!-- 继承父模块，统一依赖版本 -->
+    <parent>
+        <groupId>com.atguigu.crowd</groupId>
+        <artifactId>atcrowdfunding01-admin-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../atcrowdfunding01-admin-parent/pom.xml</relativePath>
+    </parent>
+
+    <dependencies>
+        <!-- MyBatis 核心依赖（由父模块管理版本） -->
+        <dependency>
+            <groupId>org.mybatis</groupId>
+            <artifactId>mybatis</artifactId>
+            <!-- 版本由父 POM 管理 -->
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- MyBatis 逆向工程插件 -->
+            <plugin>
+                <groupId>org.mybatis.generator</groupId>
+                <artifactId>mybatis-generator-maven-plugin</artifactId>
+                <version>1.4.2</version> <!-- 支持 Java 17 -->
+                <configuration>
+                    <!-- 允许覆盖已生成文件（可选） -->
+                    <overwrite>true</overwrite>
+                    <!-- 配置文件路径 -->
+                    <configurationFile>
+                        src/main/resources/generatorConfig.xml
+                    </configurationFile>
+                </configuration>
+                <dependencies>
+                    <!-- 核心生成器 -->
+                    <dependency>
+                        <groupId>org.mybatis.generator</groupId>
+                        <artifactId>mybatis-generator-core</artifactId>
+                        <version>1.4.2</version>
+                    </dependency>
+
+                    <!-- 数据库连接池：推荐使用 HikariCP（轻量高效） -->
+                    <dependency>
+                        <groupId>com.zaxxer</groupId>
+                        <artifactId>HikariCP</artifactId>
+                        <version>5.0.1</version>
+                    </dependency>
+
+                    <!-- MySQL 8 驱动 -->
+                    <dependency>
+                        <groupId>mysql</groupId>
+                        <artifactId>mysql-connector-java</artifactId>
+                        <version>8.0.33</version>
+                    </dependency>
+
+                    <!-- 添加 Jakarta EE 支持（用于生成 jakarta 注解） -->
+                    <!-- 如果你使用了 Example 类或需要生成 jakarta.persistence 注解 -->
+                    <dependency>
+                        <groupId>jakarta.persistence</groupId>
+                        <artifactId>jakarta.persistence-api</artifactId>
+                        <version>3.1.0</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+        </plugins>
+    </build>
+</project>

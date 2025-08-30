@@ -1,0 +1,82 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.atguigu.crowd</groupId>
+    <artifactId>atcrowdfunding05-common-util</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <!-- 继承父模块 -->
+    <parent>
+        <groupId>com.atguigu.crowd</groupId>
+        <artifactId>atcrowdfunding01-admin-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <dependencies>
+        <!-- Jakarta Servlet API（替代 javax.servlet） -->
+        <!-- provided：只在编译和测试时使用，不打包 -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- 可选：如果你的工具类涉及 JSP -->
+        <!--
+        <dependency>
+            <groupId>jakarta.servlet.jsp</groupId>
+            <artifactId>jakarta.servlet.jsp-api</artifactId>
+            <version>3.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        -->
+
+        <!-- 可选：常用工具库（推荐添加） -->
+        
+
+        <!-- Hutool：国产轻量级工具库，功能丰富（日期、加密、IO等） -->
+        <!-- <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.8.22</version>
+        </dependency> -->
+
+        <!-- Google Guava（可选） -->
+        <!-- <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>32.1.3-jre</version>
+        </dependency> -->
+
+        <!-- JSON 支持（如果 util 中有 JSON 工具类） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- Lombok（简化实体类代码，工具类也可用） -->
+    </dependencies>
+
+    <!-- 确保使用 Java 17 编译 -->
+<properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+</properties>
+
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+                <source>17</source>
+                <target>17</target>
+                <encoding>UTF-8</encoding>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
+</project>
