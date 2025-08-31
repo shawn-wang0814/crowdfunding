@@ -4,6 +4,32 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <%@include file="/WEB-INF/include-head.jsp"%>
+<link rel="stylesheet" href="css/pagination.css"/>
+<script type="text/javascript" src="jquery/jquery.pagination.js"></script>
+<script type="text/javascript">
+	$(function(){
+		initPagination();
+	});
+	function initPagination(){
+		var totalRecord = ${requestScope.pageInfo.total};
+		var properties ={
+				num_edge_entries: 3,
+				num_display_entries: 5,
+				callback: pageSelectCallback,
+				current_page: ${requestScope.pageInfo.pageNum-1},
+				prev_text: "上一页",
+				next_text: "下一页",
+				items_per_page: ${requestScope.pageInfo.pageSize}
+		};
+		$("#Pagination").pagination(totalRecord,properties);
+		function pageSelectCallback(pageIndex,jQuery){
+			var pageNum = pageIndex + 1;
+			window.location.href = "admin/get/page.html?pageNum="+pageNum+"&keyword=${param.keyword}";
+			return false;
+		}
+		
+	};
+</script>
 
 <body>
 
@@ -19,15 +45,15 @@
 						</h3>
 					</div>
 					<div class="panel-body">
-						<form class="form-inline" role="form" style="float: left;">
+						<form action="admin/get/page.html" method="post" class="form-inline" role="form" style="float: left;">
 							<div class="form-group has-feedback">
 								<div class="input-group">
 									<div class="input-group-addon">查询条件</div>
-									<input class="form-control has-success" type="text"
+									<input name="keyword" class="form-control has-success" type="text"
 										placeholder="请输入查询条件">
 								</div>
 							</div>
-							<button type="button" class="btn btn-warning">
+							<button type="submit" class="btn btn-warning">
 								<i class="glyphicon glyphicon-search"></i> 查询
 							</button>
 						</form>
@@ -71,9 +97,10 @@
 													<button type="button" class="btn btn-success btn-xs">
 														<i class=" glyphicon glyphicon-check"></i>
 													</button>
-													<button type="button" class="btn btn-primary btn-xs">
+													<a type="button" class="btn btn-primary btn-xs" 
+													href="edit.html?adminId=${admin.id}&pageNum=${requestScope.pageInfo.pageNum }&keyword=${param.keyword }">
 														<i class=" glyphicon glyphicon-pencil"></i>
-													</button>
+													</a>
 													<button type="button" class="btn btn-danger btn-xs">
 														<i class=" glyphicon glyphicon-remove"></i>
 													</button>
@@ -85,16 +112,7 @@
 								<tfoot>
 									<tr>
 										<td colspan="6" align="center">
-											<ul class="pagination">
-												<li class="disabled"><a href="#">上一页</a></li>
-												<li class="active"><a href="#">1 <span
-														class="sr-only">(current)</span></a></li>
-												<li><a href="#">2</a></li>
-												<li><a href="#">3</a></li>
-												<li><a href="#">4</a></li>
-												<li><a href="#">5</a></li>
-												<li><a href="#">下一页</a></li>
-											</ul>
+											<div id="Pagination" class="pagination"><!-- 这里显示分页信息! --></div>
 										</td>
 									</tr>
 

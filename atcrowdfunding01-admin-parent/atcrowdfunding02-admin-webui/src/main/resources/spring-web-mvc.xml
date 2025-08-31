@@ -12,7 +12,20 @@
 	
 	<!-- 配置SpringMVC的注解驱动 -->
 	<mvc:annotation-driven/>
-	<mvc:view-controller path="/admin/to/admin/page.html" view-name="admin-login" />
+	<mvc:view-controller path="/admin/to/login/page.html" view-name="admin-login" />
+	<mvc:view-controller path="/admin/to/admin/page.html" view-name="admin-main" />
+	<mvc:view-controller path="/add.html" view-name="admin-add" />
+	
+	<!--注册拦截器-->
+	<mvc:interceptors>
+		<mvc:interceptor>
+			<mvc:mapping path="/**" />
+			<mvc:exclude-mapping path="/admin/to/login/page.html"/>
+			<mvc:exclude-mapping path="/admin/do/login.html"/>
+			<mvc:exclude-mapping path="/admin/do/logout.html"/>
+			<bean class="com.atguigu.crowd.mvc.interceptor.LoginInterceptor"/>
+		</mvc:interceptor>
+	</mvc:interceptors>
 	
 	<!-- 配置视图解析器 -->
 	<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">

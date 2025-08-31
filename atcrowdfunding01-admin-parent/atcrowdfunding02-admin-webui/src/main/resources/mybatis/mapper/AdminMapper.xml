@@ -84,6 +84,20 @@
       order by ${orderByClause}
     </if>
   </select>
+  <select id="selectAdminByKeyword" resultMap="BaseResultMap">
+	  select 
+		  id
+		  ,login_acct
+		  ,user_pswd
+		  ,user_name
+		  ,email
+		  ,create_time 
+	  from t_admin
+	  where 
+	  		login_acct like concat("%",#{keyword},"%") 
+	  	or user_name like concat("%",#{keyword},"%") 
+	  	or email like concat("%",#{keyword},"%")
+  </select>
   <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
     select 
     <include refid="Base_Column_List" />

@@ -33,6 +33,15 @@ public class CrowdTest {
 	private AdminService adminService;
 	
 	@Test
+	public void testInsert() {
+		for(int i=0;i<238;i++) {
+			adminMapper.insert(new Admin(null,"loginAcct"+i,"userPswd"+1,"userName"+1,"eamil"+1,null));
+		}
+	}
+	
+	
+	
+	@Test
 	public void testTx() {
 		String pwdString = "123456";
 		String pwdmd5 = CrowdUtil.md5(pwdString);

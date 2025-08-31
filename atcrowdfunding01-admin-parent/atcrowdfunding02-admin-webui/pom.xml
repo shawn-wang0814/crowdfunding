@@ -68,5 +68,11 @@
         	<artifactId>atcrowdfunding04-admin-entity</artifactId>
         	<version>0.0.1-SNAPSHOT</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/com.github.pagehelper/pagehelper -->
+		<dependency>
+		    <groupId>com.github.pagehelper</groupId>
+		    <artifactId>pagehelper</artifactId>
+		    <version>5.3.2</version>
+		</dependency>
     </dependencies>
 </project>
