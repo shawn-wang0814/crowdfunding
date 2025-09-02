@@ -16,4 +16,5 @@ public interface AdminService {
 	PageInfo<Admin> getPageInfo(String keyword,Integer pageNum,Integer pageSize);
 	void addAdmin(Admin admin);
 	void updateAdmin(Admin admin);
+	void deleteAdminById(Integer id);
 }

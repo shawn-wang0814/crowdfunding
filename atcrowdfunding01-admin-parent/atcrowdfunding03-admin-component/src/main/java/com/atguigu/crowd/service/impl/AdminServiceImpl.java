@@ -120,5 +120,11 @@ public class AdminServiceImpl implements AdminService {
 		}
 	}
 
+	@Override
+	public void deleteAdminById(Integer id) {
+		// TODO Auto-generated method stub
+		adminMapper.deleteByPrimaryKey(id);
+	}
+
 
 }

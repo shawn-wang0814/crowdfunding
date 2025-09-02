@@ -101,9 +101,28 @@
 													href="edit.html?adminId=${admin.id}&pageNum=${requestScope.pageInfo.pageNum }&keyword=${param.keyword }">
 														<i class=" glyphicon glyphicon-pencil"></i>
 													</a>
-													<button type="button" class="btn btn-danger btn-xs">
-														<i class=" glyphicon glyphicon-remove"></i>
+													<button type="button" class="btn btn-danger btn-xs" 
+													        onclick="confirmDelete(${admin.id}, ${pageInfo.pageNum}, '${param.keyword}')">
+													    <i class="glyphicon glyphicon-remove"></i>
 													</button>
+													
+													<form id="deleteForm" method="post" style="display:none;">
+													    <input type="hidden" name="adminId" id="adminId">
+													    <input type="hidden" name="pageNum" id="pageNum">
+													    <input type="hidden" name="keyword" id="keyword">
+													</form>
+													
+													<script>
+													function confirmDelete(adminId, pageNum, keyword) {
+													    if (confirm("确定删除吗？")) {
+													        document.getElementById('adminId').value = adminId;
+													        document.getElementById('pageNum').value = pageNum;
+													        document.getElementById('keyword').value = keyword;
+													        document.getElementById('deleteForm').action = 'admin/do/delete.html';
+													        document.getElementById('deleteForm').submit();
+													    }
+													}
+													</script>
 												</td>
 											</tr>
 										</c:forEach>

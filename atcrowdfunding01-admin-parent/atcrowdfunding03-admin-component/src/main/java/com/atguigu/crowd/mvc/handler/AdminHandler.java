@@ -3,10 +3,13 @@ package com.atguigu.crowd.mvc.handler;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -84,4 +87,13 @@ public class AdminHandler {
 		session.invalidate();
 		return "redirect:/admin/to/login/page.html";
 	}
+	
+	@PostMapping("/admin/do/delete.html")
+	public String deleteAdminById(	@RequestParam("adminId") Integer adminId,
+			@RequestParam("pageNum") Integer pageNum,
+			@RequestParam("keyword") String keyword) {
+		adminService.deleteAdminById(adminId);
+		return "redirect:/admin/get/page.html?pageNum="+pageNum+"&keyword="+keyword;
+	}
+	
 }
