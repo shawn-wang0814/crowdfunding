@@ -25,4 +25,35 @@ public class RoleServiceImpl implements RoleService {
 		return new PageInfo<Role>(roleList);
 	}
 
+	@Override
+	public void createRole(String roleName) {
+		Role role = new Role();
+		role.setName(roleName);
+		// TODO Auto-generated method stub
+		roleMapper.insert(role);
+		
+	}
+
+	@Override
+	public void deleteRoles(List<String> idList) {
+		// TODO Auto-generated method stub
+		for(String id:idList) {
+			roleMapper.deleteByPrimaryKey(Integer.parseInt(id));
+		}
+	}
+
+	@Override
+	public Integer updateRole(Role role) {
+		int updateCount = roleMapper.updateByPrimaryKeySelective(role);
+		return updateCount;
+	}
+
+	@Override
+	public void deleteRole(Integer id) {
+		// TODO Auto-generated method stub
+		roleMapper.deleteByPrimaryKey(id);
+	}
+
+	
+
 }

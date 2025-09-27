@@ -47,7 +47,13 @@
             <artifactId>junit</artifactId>
             <scope>test</scope>
         </dependency>
-
+		<dependency>
+	    <groupId>javax.servlet</groupId>
+	    <artifactId>javax.servlet-api</artifactId>
+	    <version>4.0.1</version>
+	    <!-- 或 4.0.1 如果你用的是 Tomcat 9+ -->
+	    <scope>provided</scope>
+		</dependency>
 		 <!-- Jakarta Servlet API -->
 		<dependency>
 		    <groupId>jakarta.servlet</groupId>

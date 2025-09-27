@@ -1,5 +1,11 @@
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\service\api\RoleService.java
 H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mapper\AdminMapper.java
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mvc\interceptor\LoginInterceptor.java
 H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\service\api\AdminService.java
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\service\impl\RoleServiceImpl.java
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mvc\handler\RoleHandler.java
 H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mvc\config\CrowdExceptionResolver.java
 H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mvc\handler\TestHandler.java
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mvc\handler\AdminHandler.java
+H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\mapper\RoleMapper.java
 H:\java\eclipse\atguigu_project\crowdFunding\atcrowdfunding01-admin-parent\atcrowdfunding03-admin-component\src\main\java\com\atguigu\crowd\service\impl\AdminServiceImpl.java

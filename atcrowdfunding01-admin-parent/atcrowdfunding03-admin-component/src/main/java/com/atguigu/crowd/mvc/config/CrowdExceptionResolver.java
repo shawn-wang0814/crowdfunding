@@ -33,7 +33,7 @@ public class CrowdExceptionResolver {
 	public ModelAndView resolveNullPointerException(NullPointerException exception, HttpServletRequest request,
 			HttpServletResponse response) throws IOException {
 
-		String viewName = "system-error";
+		String viewName = "admin-login";
 
 		return commonResolve(viewName, exception, request, response);
 	}
